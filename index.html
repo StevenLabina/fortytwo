@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO Dasar -->
+  <title>FORTYTWO — Dining &amp; Lounge di Darmo, Surabaya</title>
+  <meta name="description" content="FORTYTWO adalah tempat makan dan lounge dengan hidangan eklektik di Jl. Setail No.42, Darmo, Surabaya. Memadukan rasa lokal dan Barat dalam suasana intim. Wajib reservasi.">
+  
+  <!-- Open Graph Dasar -->
+  <meta property="og:title" content="FORTYTWO — Dining &amp; Lounge, Surabaya">
+  <meta property="og:description" content="Hidangan eklektik bernuansa fine dining lounge di Darmo, Surabaya. Wajib reservasi.">
+  <meta property="og:type" content="restaurant">
+  <meta property="og:locale" content="id_ID">
+
+  <!-- Google Fonts: Cormorant Garamond & Jost -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            arang: {
+              DEFAULT: '#111111',
+              surface: '#181818',
+              elevated: '#1F1F1F',
+            },
+            emas: {
+              DEFAULT: '#C9A96E',
+              muda: '#DFC798',
+              redup: '#8E7546',
+            },
+            gading: {
+              DEFAULT: '#F4EFE6',
+              redup: '#C4BCB0',
+              gelap: '#8A8378',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Jost"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Data Terstruktur JSON-LD (Schema.org Restaurant) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "FORTYTWO",
+    "description": "Tempat makan dan lounge dengan hidangan eklektik di Darmo, Surabaya, memadukan rasa lokal dan Barat.",
+    "telephone": "+628568004242",
+    "acceptsReservations": "True",
+    "servesCuisine": ["Eclectic", "Indonesian", "Western"],
+    "sameAs": [
+      "https://www.instagram.com/fortytwolounge/"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Jl. Setail No.42, Darmo, Kec. Wonokromo",
+      "addressLocality": "Surabaya",
+      "addressRegion": "Jawa Timur",
+      "postalCode": "60241",
+      "addressCountry": "ID"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "705"
+    }
+  }
+  </script>
+
+  <style>
+    body {
+      background-color: #111111;
+      color: #F4EFE6;
+    }
+
+    /* Animasi scroll halus menggunakan IntersectionObserver */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Tab Menu Aktif */
+    .menu-tab {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .menu-tab::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -8px;
+      height: 1px;
+      background-color: #C9A96E;
+      transform: scaleX(0);
+      transition: transform 0.35s ease;
+    }
+    .menu-tab.active {
+      color: #C9A96E;
+    }
+    .menu-tab.active::after {
+      transform: scaleX(1);
+    }
+
+    /* Pola halus untuk placeholder foto editorial */
+    .photo-placeholder {
+      background:
+        radial-gradient(circle at 50% 40%, rgba(201, 169, 110, 0.08) 0%, transparent 65%),
+        linear-gradient(145deg, #1A1A1A 0%, #131313 100%);
+    }
+
+    /* Custom styling untuk input date & time di tema gelap */
+    input[type="date"]::-webkit-calendar-picker-indicator,
+    input[type="time"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.8) sepia(0.3) saturate(2) hue-rotate(5deg);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="font-sans font-light antialiased selection:bg-emas selection:text-arang pb-20 md:pb-0">
+
+  <!-- ==================== 1. HEADER / NAVIGASI ==================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-500 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo Teks -->
+        <a href="#" class="font-serif text-2xl sm:text-3xl tracking-[0.22em] text-gading font-normal hover:text-emas transition-colors">
+          FORTYTWO
+        </a>
+
+        <!-- Navigasi Desktop -->
+        <nav class="hidden lg:flex items-center gap-9 text-xs uppercase tracking-[0.2em] text-gading-redup">
+          <a href="#cerita" class="hover:text-emas transition-colors">Cerita</a>
+          <a href="#menu" class="hover:text-emas transition-colors">Menu</a>
+          <a href="#ruang" class="hover:text-emas transition-colors">Ruang</a>
+          <a href="#acara" class="hover:text-emas transition-colors">Acara</a>
+          <a href="#galeri" class="hover:text-emas transition-colors">Galeri</a>
+          <a href="#lokasi" class="hover:text-emas transition-colors">Lokasi</a>
+        </nav>
+
+        <!-- Tombol Reservasi Desktop -->
+        <div class="hidden lg:flex items-center">
+          <a href="#reservasi" class="px-6 py-2.5 border border-emas/60 text-emas text-xs uppercase tracking-[0.22em] hover:bg-emas hover:text-arang transition-all duration-300">
+            Reservasi
+          </a>
+        </div>
+
+        <!-- Tombol Hamburger Mobile -->
+        <button id="menu-toggle" type="button" aria-label="Buka navigasi" class="lg:hidden p-2 text-gading hover:text-emas transition-colors">
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Dropdown Mobile -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-arang-surface/98 backdrop-blur-md border-t border-gading/10 px-6 py-6">
+      <nav class="flex flex-col space-y-4 text-sm uppercase tracking-[0.2em] text-gading-redup">
+        <a href="#cerita" class="mobile-link py-1 hover:text-emas transition-colors">Cerita</a>
+        <a href="#menu" class="mobile-link py-1 hover:text-emas transition-colors">Menu Andalan</a>
+        <a href="#ruang" class="mobile-link py-1 hover:text-emas transition-colors">Ruang</a>
+        <a href="#acara" class="mobile-link py-1 hover:text-emas transition-colors">Acara Privat</a>
+        <a href="#galeri" class="mobile-link py-1 hover:text-emas transition-colors">Galeri</a>
+        <a href="#lokasi" class="mobile-link py-1 hover:text-emas transition-colors">Lokasi &amp; Jam</a>
+        <a href="#reservasi" class="mobile-link mt-2 inline-flex justify-center py-3 border border-emas text-emas hover:bg-emas hover:text-arang transition-colors">Reservasi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO LAYAR PENUH ==================== -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden photo-placeholder">
+      <!-- Vignette & Garis Bingkai Halus -->
+      <div class="absolute inset-0 bg-gradient-to-b from-arang/70 via-arang/40 to-arang pointer-events-none"></div>
+      <div class="absolute inset-6 sm:inset-10 border border-emas/15 pointer-events-none"></div>
+
+      <!-- Keterangan halus untuk placeholder background hero -->
+      <span class="hidden sm:block absolute bottom-14 right-14 text-[10px] uppercase tracking-[0.25em] text-gading-gelap/60">
+        [Area Foto Atmosfer Lounge]
+      </span>
+
+      <div class="relative z-10 max-w-4xl mx-auto px-6 text-center pt-20 pb-16">
+        <p class="text-xs uppercase tracking-[0.32em] text-emas mb-6 reveal">
+          Darmo &middot; Surabaya
+        </p>
+
+        <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-[7rem] font-normal tracking-[0.18em] text-gading leading-none mb-6 reveal">
+          FORTYTWO
+        </h1>
+
+        <div class="w-16 h-px bg-emas/60 mx-auto mb-7 reveal"></div>
+
+        <p class="font-serif italic text-xl sm:text-2xl md:text-3xl text-gading/90 max-w-2xl mx-auto leading-relaxed mb-5 reveal">
+          Hidangan eklektik dan lounge intim yang memadukan cita rasa lokal serta Barat.
+        </p>
+
+        <p class="text-xs sm:text-sm uppercase tracking-[0.2em] text-gading-redup mb-12 reveal">
+          Wajib Reservasi &middot; Rating Google 4,9 (705 ulasan)
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 reveal">
+          <a href="#reservasi" class="w-full sm:w-auto px-10 py-3.5 bg-emas text-arang text-xs uppercase tracking-[0.25em] font-medium hover:bg-emas-muda transition-colors">
+            Reservasi
+          </a>
+          <a href="#menu" class="w-full sm:w-auto px-10 py-3.5 border border-gading/35 text-gading text-xs uppercase tracking-[0.25em] hover:border-emas hover:text-emas transition-colors">
+            Lihat Menu
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. CERITA ==================== -->
+    <section id="cerita" class="py-24 md:py-36 bg-arang border-t border-gading/10">
+      <div class="max-w-3xl mx-auto px-6 text-center reveal">
+        <p class="text-xs uppercase tracking-[0.3em] text-emas mb-4">Cerita</p>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-gading leading-tight mb-8">
+          Pertemuan Rasa Lokal &amp; Barat dalam Ruang yang Intim
+        </h2>
+        <div class="w-12 h-px bg-emas/50 mx-auto mb-8"></div>
+        <p class="text-base sm:text-lg text-gading-redup leading-[1.9] font-light">
+          FORTYTWO hadir sebagai tempat makan dan lounge dengan pendekatan eklektik di kawasan Darmo, Surabaya. Setiap sajian dirancang untuk mempertemukan kehangatan cita rasa lokal dengan sentuhan teknik Barat, disajikan dalam suasana bersantap yang tenang, akrab, dan dirancang untuk dinikmati tanpa tergesa-gesa.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 4. MENU ANDALAN (GAYA BUKU MENU) ==================== -->
+    <section id="menu" class="py-24 md:py-36 bg-arang-surface border-t border-gading/10">
+      <div class="max-w-4xl mx-auto px-6">
+        <div class="text-center mb-14 reveal">
+          <p class="text-xs uppercase tracking-[0.3em] text-emas mb-4">Pilihan Kurasi</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-normal text-gading mb-4">
+            Menu Andalan
+          </h2>
+          <p class="text-sm text-gading-gelap tracking-wide">
+            Seluruh sajian diracik untuk menemani makan malam maupun waktu santai di lounge.
+          </p>
+        </div>
+
+        <!-- Filter Tab Kategori -->
+        <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 mb-16 border-b border-gading/10 pb-2 reveal" role="tablist" aria-label="Kategori Menu">
+          <button type="button" data-filter="semua" class="menu-tab active text-xs uppercase tracking-[0.22em] text-gading-redup pb-2">Semua</button>
+          <button type="button" data-filter="pembuka" class="menu-tab text-xs uppercase tracking-[0.22em] text-gading-redup pb-2">Pembuka</button>
+          <button type="button" data-filter="utama" class="menu-tab text-xs uppercase tracking-[0.22em] text-gading-redup pb-2">Utama</button>
+          <button type="button" data-filter="penutup" class="menu-tab text-xs uppercase tracking-[0.22em] text-gading-redup pb-2">Penutup</button>
+          <button type="button" data-filter="minuman" class="menu-tab text-xs uppercase tracking-[0.22em] text-gading-redup pb-2">Minuman</button>
+        </div>
+
+        <!-- Bingkai Buku Menu Klasik -->
+        <div class="border border-emas/25 p-8 sm:p-12 md:p-16 bg-arang/40 reveal">
+          
+          <!-- Kategori: Pembuka -->
+          <div class="menu-group mb-14 last:mb-0" data-category="pembuka">
+            <h3 class="font-serif text-2xl sm:text-3xl text-emas italic text-center mb-8">Pembuka</h3>
+            <ul class="divide-y divide-gading/10 border-t border-b border-gading/10">
+              <li class="py-4 text-center font-serif text-xl sm:text-2xl text-gading tracking-wide">Caesar Salad</li>
+              <li class="py-4 text-center font-serif text-xl sm:text-2xl text-gading tracking-wide">Beef Tartare</li>
+              <li class="py-4 text-center font-serif text-xl sm:text-2xl text-gading tracking-wide">Sautéed Mushroom Crostini</li>
+              <li class="py-4 text-center font-serif text-xl sm:text-2xl text-gading tracking-wide">Savory Puff Pastry</li>
+              <li class="py-4 text-center font-serif text-xl sm:text-2xl text-gading tracking-wide">Roasted Chicken and Beef Soup</li>
+            </ul>
+          </div>
+
+          <!-- Kategori: Utama -->
+          <div class="menu-group mb-14 last:mb-0" data-category="utama">
+            <h3 class="font-serif text-2xl sm:text-3xl text-emas italic text-center mb-8">Utama</h3>
+            <ul class="divide-y divide-gading/10 border-t border-b border-gading/10">
+              <li class="py-4 text-center font-serif text-xl sm:text-2xl text-gading tracking-wide">Ayam Panggang</li>
+              <li class="py-4 text-center font-serif text-xl sm:text-2xl text-gading tracking-wide">Nasi Goreng Iga Bakar</li>
+              <li class="py-4 text-center font-serif text-xl sm:text-2xl text-gading tracking-wide">Nasi Goreng Sate Ayam</li>
+              <li class="py-4 text-center font-serif text-xl sm:text-2xl text-gading tracking-wide">Cajun Pasta</li>
+              <li class="py-4 text-center font-serif text-xl sm:text-2xl text-gading tracking-wide">Pappardelle Pasta</li>
+              <li class="py-4 text-center font-serif text-xl sm:text-2xl text-gading tracking-wide">Burger Keju dengan Kentang Goreng</li>
+            </ul>
+          </div>
+
+          <!-- Kategori: Penutup -->
+          <div class="menu-group mb-14 last:mb-0" data-category="penutup">
+            <h3 class="font-serif text-2xl sm:text-3xl text-emas italic text-center mb-8">Penutup</h3>
+            <ul class="divide-y divide-gading/10 border-t border-b border-gading/10">
+              <li class="py-4 text-center font-serif text-xl sm:text-2xl text-gading tracking-wide">Crumble with Vanilla Ice Cream</li>
+              <li class="py-4 text-center font-serif text-xl sm:text-2xl text-gading tracking-wide">Tiramisu</li>
+            </ul>
+          </div>
+
+          <!-- Kategori: Minuman -->
+          <div class="menu-group" data-category="minuman">
+            <h3 class="font-serif text-2xl sm:text-3xl text-emas italic text-center mb-8">Minuman</h3>
+            <ul class="divide-y divide-gading/10 border-t border-b border-gading/10">
+              <li class="py-4 text-center font-serif text-xl sm:text-2xl text-gading tracking-wide">Jamu Highball</li>
+              <li class="py-4 text-center font-serif text-xl sm:text-2xl text-gading tracking-wide">Signature Cocktail</li>
+              <li class="py-4 text-center font-serif text-xl sm:text-2xl text-gading tracking-wide">Espresso Martini</li>
+              <li class="py-4 text-center font-serif text-xl sm:text-2xl text-gading tracking-wide">Whiskey</li>
+            </ul>
+            <!-- Keterangan Usia 21+ -->
+            <p class="mt-8 text-center text-xs uppercase tracking-[0.2em] text-emas/90 border border-emas/25 py-3 px-4">
+              Minuman beralkohol hanya untuk tamu berusia 21 tahun ke atas.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. RUANG ==================== -->
+    <section id="ruang" class="py-24 md:py-36 bg-arang border-t border-gading/10">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+          <p class="text-xs uppercase tracking-[0.3em] text-emas mb-4">Suasana</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-normal text-gading">
+            Ruang &amp; Pengalaman
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14">
+          <!-- Area Terbuka -->
+          <article class="reveal">
+            <div class="aspect-[4/5] w-full photo-placeholder border border-gading/15 flex flex-col items-center justify-center p-8 text-center mb-6 group hover:border-emas/40 transition-colors">
+              <span class="w-10 h-px bg-emas/40 mb-4 group-hover:w-16 transition-all"></span>
+              <span class="text-xs uppercase tracking-[0.25em] text-gading-gelap">Area Foto</span>
+              <span class="font-serif italic text-xl text-gading-redup mt-1">Area Terbuka</span>
+            </div>
+            <h3 class="font-serif text-3xl text-gading mb-3">Area Terbuka</h3>
+            <p class="text-sm sm:text-base text-gading-redup leading-relaxed">
+              Ruang bersantap dengan sirkulasi udara terbuka yang nyaman untuk menikmati sore hingga malam di Surabaya bersama kerabat maupun kolega.
+            </p>
+          </article>
+
+          <!-- Ruang Makan Pribadi -->
+          <article class="reveal md:mt-14">
+            <div class="aspect-[4/5] w-full photo-placeholder border border-gading/15 flex flex-col items-center justify-center p-8 text-center mb-6 group hover:border-emas/40 transition-colors">
+              <span class="w-10 h-px bg-emas/40 mb-4 group-hover:w-16 transition-all"></span>
+              <span class="text-xs uppercase tracking-[0.25em] text-gading-gelap">Area Foto</span>
+              <span class="font-serif italic text-xl text-gading-redup mt-1">Ruang Makan Pribadi</span>
+            </div>
+            <h3 class="font-serif text-3xl text-gading mb-3">Ruang Makan Pribadi</h3>
+            <p class="text-sm sm:text-base text-gading-redup leading-relaxed">
+              Dirancang untuk privasi dan kenyamanan lebih, ideal untuk jamuan intim, perayaan keluarga, atau pertemuan kelompok kecil.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. ACARA PRIVAT ==================== -->
+    <section id="acara" class="py-24 md:py-32 bg-arang-surface border-t border-gading/10">
+      <div class="max-w-5xl mx-auto px-6 text-center">
+        <div class="reveal mb-14">
+          <p class="text-xs uppercase tracking-[0.3em] text-emas mb-4">Momen Spesial</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-normal text-gading mb-5">
+            Acara Privat
+          </h2>
+          <p class="text-sm sm:text-base text-gading-redup max-w-xl mx-auto leading-relaxed">
+            Rayakan kebersamaan dalam suasana hangat dan tertata di FORTYTWO.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 border-y border-gading/15 divide-y md:divide-y-0 md:divide-x divide-gading/15 mb-14 reveal">
+          <div class="py-10 px-6">
+            <h3 class="font-serif text-3xl text-gading mb-3">Ulang Tahun</h3>
+            <p class="text-sm text-gading-redup leading-relaxed">
+              Perayaan malam spesial dengan suasana intim dan pilihan hidangan eklektik untuk orang terdekat.
+            </p>
+          </div>
+          <div class="py-10 px-6">
+            <h3 class="font-serif text-3xl text-gading mb-3">Arisan</h3>
+            <p class="text-sm text-gading-redup leading-relaxed">
+              Tempat berkumpul yang elegan dan nyaman dengan ruang yang mendukung obrolan hangat.
+            </p>
+          </div>
+          <div class="py-10 px-6">
+            <h3 class="font-serif text-3xl text-gading mb-3">Gathering</h3>
+            <p class="text-sm text-gading-redup leading-relaxed">
+              Cocok untuk berkumpul bersama teman, reuni kecil, maupun jamuan santai di lounge.
+            </p>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <a href="#reservasi" class="inline-block px-10 py-3.5 border border-emas text-emas text-xs uppercase tracking-[0.25em] hover:bg-emas hover:text-arang transition-all duration-300">
+            Rencanakan Reservasi Anda
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. GALERI EDITORIAL ==================== -->
+    <section id="galeri" class="py-24 md:py-36 bg-arang border-t border-gading/10">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+          <p class="text-xs uppercase tracking-[0.3em] text-emas mb-4">Galeri</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-normal text-gading">
+            Sekilas Atmosfer
+          </h2>
+        </div>
+
+        <!-- Grid Asimetris (Placeholder foto rapi) -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 reveal">
+          <div class="md:col-span-7 aspect-[16/10] photo-placeholder border border-gading/15 flex flex-col items-center justify-center p-6 text-center hover:border-emas/40 transition-colors">
+            <span class="text-[11px] uppercase tracking-[0.28em] text-gading-gelap">Area Foto Hidangan</span>
+          </div>
+          <div class="md:col-span-5 aspect-[4/3] md:aspect-auto photo-placeholder border border-gading/15 flex flex-col items-center justify-center p-6 text-center hover:border-emas/40 transition-colors">
+            <span class="text-[11px] uppercase tracking-[0.28em] text-gading-gelap">Area Foto Minuman &amp; Cocktail</span>
+          </div>
+          <div class="md:col-span-5 aspect-[4/3] md:aspect-auto photo-placeholder border border-gading/15 flex flex-col items-center justify-center p-6 text-center hover:border-emas/40 transition-colors">
+            <span class="text-[11px] uppercase tracking-[0.28em] text-gading-gelap">Area Foto Ruang Makan Pribadi</span>
+          </div>
+          <div class="md:col-span-7 aspect-[16/10] photo-placeholder border border-gading/15 flex flex-col items-center justify-center p-6 text-center hover:border-emas/40 transition-colors">
+            <span class="text-[11px] uppercase tracking-[0.28em] text-gading-gelap">Area Foto Interior Lounge</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. RESERVASI (FORM KE WHATSAPP) ==================== -->
+    <section id="reservasi" class="py-24 md:py-36 bg-arang-surface border-t border-gading/10">
+      <div class="max-w-3xl mx-auto px-6">
+        <div class="text-center mb-12 reveal">
+          <p class="text-xs uppercase tracking-[0.3em] text-emas mb-4">Reservasi</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-normal text-gading mb-4">
+            Pesan Meja Anda
+          </h2>
+          <p class="text-sm text-gading-redup">
+            Wajib reservasi sebelum kedatangan. Telepon / WhatsApp:
+            <a href="tel:08568004242" class="text-emas hover:underline">0856-8004-242</a>
+          </p>
+        </div>
+
+        <form id="reservation-form" class="border border-emas/25 bg-arang p-8 sm:p-12 space-y-7 reveal">
+          <!-- Nama Lengkap -->
+          <div>
+            <label for="nama" class="block text-xs uppercase tracking-[0.2em] text-emas mb-2.5">Nama Lengkap</label>
+            <input
+              type="text"
+              id="nama"
+              name="nama"
+              required
+              placeholder="Contoh: Budi Santoso"
+              class="w-full bg-transparent border-b border-gading/25 py-3 text-gading placeholder-gading-gelap/60 focus:outline-none focus:border-emas transition-colors font-light"
+            >
+          </div>
+
+          <!-- Tanggal & Jam -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-7">
+            <div>
+              <label for="tanggal" class="block text-xs uppercase tracking-[0.2em] text-emas mb-2.5">Tanggal</label>
+              <input
+                type="date"
+                id="tanggal"
+                name="tanggal"
+                required
+                class="w-full bg-transparent border-b border-gading/25 py-3 text-gading focus:outline-none focus:border-emas transition-colors font-light"
+              >
+            </div>
+            <div>
+              <label for="jam" class="block text-xs uppercase tracking-[0.2em] text-emas mb-2.5">Jam</label>
+              <input
+                type="time"
+                id="jam"
+                name="jam"
+                required
+                class="w-full bg-transparent border-b border-gading/25 py-3 text-gading focus:outline-none focus:border-emas transition-colors font-light"
+              >
+            </div>
+          </div>
+
+          <!-- Jumlah Tamu -->
+          <div>
+            <label for="tamu" class="block text-xs uppercase tracking-[0.2em] text-emas mb-2.5">Jumlah Tamu</label>
+            <input
+              type="number"
+              id="tamu"
+              name="tamu"
+              min="1"
+              required
+              placeholder="Contoh: 4"
+              class="w-full bg-transparent border-b border-gading/25 py-3 text-gading placeholder-gading-gelap/60 focus:outline-none focus:border-emas transition-colors font-light"
+            >
+          </div>
+
+          <!-- Permintaan Khusus -->
+          <div>
+            <label for="catatan" class="block text-xs uppercase tracking-[0.2em] text-emas mb-2.5">Permintaan Khusus (Opsional)</label>
+            <textarea
+              id="catatan"
+              name="catatan"
+              rows="3"
+              placeholder="Contoh: area terbuka, ruang makan pribadi, acara ulang tahun, dll."
+              class="w-full bg-transparent border-b border-gading/25 py-3 text-gading placeholder-gading-gelap/60 focus:outline-none focus:border-emas transition-colors font-light resize-none"
+            ></textarea>
+          </div>
+
+          <!-- Tombol Submit -->
+          <div class="pt-4">
+            <button
+              type="submit"
+              class="w-full py-4 bg-emas text-arang text-xs uppercase tracking-[0.26em] font-medium hover:bg-emas-muda transition-colors"
+            >
+              Kirim Reservasi via WhatsApp
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== 9. LOKASI & FOOTER ==================== -->
+    <section id="lokasi" class="py-24 md:py-32 bg-arang border-t border-gading/10">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+          <!-- Informasi Lokasi -->
+          <div class="lg:col-span-5 flex flex-col justify-between space-y-8 reveal">
+            <div>
+              <p class="text-xs uppercase tracking-[0.3em] text-emas mb-4">Kunjungi Kami</p>
+              <h2 class="font-serif text-4xl sm:text-5xl font-normal text-gading mb-8">
+                Lokasi &amp; Kontak
+              </h2>
+
+              <div class="space-y-6 text-sm sm:text-base text-gading-redup">
+                <div>
+                  <h3 class="text-xs uppercase tracking-[0.22em] text-emas mb-1.5">Alamat</h3>
+                  <p class="leading-relaxed">
+                    Jl. Setail No.42, Darmo, Kec. Wonokromo,<br>
+                    Surabaya, Jawa Timur 60241
+                  </p>
+                </div>
+
+                <div>
+                  <h3 class="text-xs uppercase tracking-[0.22em] text-emas mb-1.5">Telepon / WhatsApp</h3>
+                  <a href="tel:08568004242" class="hover:text-emas transition-colors">0856-8004-242</a>
+                </div>
+
+                <div>
+                  <h3 class="text-xs uppercase tracking-[0.22em] text-emas mb-1.5">Jam Operasional</h3>
+                  <p>[ISI]</p>
+                </div>
+
+                <div>
+                  <h3 class="text-xs uppercase tracking-[0.22em] text-emas mb-1.5">Rating Google</h3>
+                  <p>4,9 dari 705 ulasan <span class="text-gading-gelap text-xs">(per Desember 2026)</span></p>
+                </div>
+
+                <div>
+                  <h3 class="text-xs uppercase tracking-[0.22em] text-emas mb-1.5">Instagram</h3>
+                  <a href="https://www.instagram.com/fortytwolounge/" target="_blank" rel="noopener noreferrer" class="text-gading hover:text-emas border-b border-gading/30 hover:border-emas pb-0.5 transition-colors">
+                    @fortytwolounge
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Peta Google Maps -->
+          <div class="lg:col-span-7 min-h-[340px] border border-gading/15 bg-arang-surface reveal overflow-hidden">
+            <iframe
+              title="Peta Lokasi FORTYTWO Surabaya"
+              src="https://www.google.com/maps?q=Jl.+Setail+No.42,+Darmo,+Kec.+Wonokromo,+Surabaya,+Jawa+Timur+60241&output=embed"
+              width="100%"
+              height="100%"
+              style="border:0; min-height: 340px; filter: grayscale(0.85) contrast(1.05) invert(0.92) hue-rotate(180deg);"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-arang border-t border-gading/10 py-12">
+    <div class="max-w-6xl mx-auto px-6 text-center space-y-4">
+      <p class="font-serif text-2xl tracking-[0.24em] text-gading">FORTYTWO</p>
+      <p class="text-xs uppercase tracking-[0.2em] text-emas/85">
+        Minuman beralkohol hanya untuk tamu berusia 21 tahun ke atas.
+      </p>
+      <p class="text-xs text-gading-gelap">
+        &copy; <span id="year">2026</span> FORTYTWO Surabaya. Seluruh hak cipta dilindungi.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== STICKY RESERVASI BAR (MOBILE) ==================== -->
+  <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-arang/95 backdrop-blur-md border-t border-emas/25 px-5 py-3">
+    <a href="#reservasi" class="block w-full py-3 bg-emas text-arang text-center text-xs uppercase tracking-[0.25em] font-medium active:scale-[0.99] transition-transform">
+      Reservasi Meja
+    </a>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // 1. Navbar transparan-ke-solid saat scroll
+    const navbar = document.getElementById('navbar');
+    function updateNavbar() {
+      if (window.scrollY > 50) {
+        navbar.classList.add('bg-arang/95', 'backdrop-blur-md', 'border-gading/10');
+        navbar.classList.remove('border-transparent');
+      } else {
+        navbar.classList.remove('bg-arang/95', 'backdrop-blur-md', 'border-gading/10');
+        navbar.classList.add('border-transparent');
+      }
+    }
+    window.addEventListener('scroll', updateNavbar, { passive: true });
+    updateNavbar();
+
+    // 2. Toggle Menu Mobile
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    menuToggle.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // 3. Animasi Reveal Halus saat Scroll (IntersectionObserver)
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // 4. Filter Tab Kategori Menu
+    const menuTabs = document.querySelectorAll('.menu-tab');
+    const menuGroups = document.querySelectorAll('.menu-group');
+
+    menuTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const filter = tab.getAttribute('data-filter');
+
+        menuTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        menuGroups.forEach(group => {
+          const category = group.getAttribute('data-category');
+          if (filter === 'semua' || category === filter) {
+            group.classList.remove('hidden');
+          } else {
+            group.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 5. Formulir Reservasi ke WhatsApp (628568004242 tanpa spasi)
+    const reservationForm = document.getElementById('reservation-form');
+    reservationForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const nama = document.getElementById('nama').value.trim();
+      const tanggal = document.getElementById('tanggal').value;
+      const jam = document.getElementById('jam').value;
+      const tamu = document.getElementById('tamu').value;
+      const catatan = document.getElementById('catatan').value.trim();
+
+      let pesan = `Halo FORTYTWO, saya ingin melakukan reservasi:\n\n`;
+      pesan += `Nama: ${nama}\n`;
+      pesan += `Tanggal: ${tanggal}\n`;
+      pesan += `Jam: ${jam}\n`;
+      pesan += `Jumlah Tamu: ${tamu} orang`;
+
+      if (catatan) {
+        pesan += `\nPermintaan Khusus: ${catatan}`;
+      }
+
+      const nomorWA = '628568004242';
+      const urlWA = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
+      window.open(urlWA, '_blank', 'noopener,noreferrer');
+    });
+
+    // 6. Tahun Copyright Dinamis
+    const yearEl = document.getElementById('year');
+    if (yearEl) {
+      yearEl.textContent = Math.max(2026, new Date().getFullYear());
+    }
+  </script>
+</body>
+</html>
